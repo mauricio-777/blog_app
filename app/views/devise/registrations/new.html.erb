@@ -1,0 +1,48 @@
+<div class="min-h-[calc(100vh-200px)] flex items-center justify-center py-10">
+  <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+    
+    <div class="absolute top-0 right-0 w-40 h-40 bg-lime-400/10 rounded-full blur-[60px] pointer-events-none"></div>
+
+    <div class="relative z-10">
+      <h2 class="text-3xl font-black text-white mb-2 text-center tracking-tight">Crear Cuenta</h2>
+      <p class="text-zinc-500 text-center mb-8 text-sm font-medium">Únete a nuestra comunidad de desarrolladores</p>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+        
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div>
+          <%= f.label :email, "Tu Correo", class: "block text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-2 ml-2" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+              class: "w-full bg-zinc-950 border border-zinc-800 text-white rounded-2xl px-5 py-4 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-zinc-700 text-sm",
+              placeholder: "nombre@empresa.com" %>
+        </div>
+
+        <div>
+          <%= f.label :password, "Contraseña", class: "block text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-2 ml-2" %>
+          <%= f.password_field :password, autocomplete: "new-password", 
+              class: "w-full bg-zinc-950 border border-zinc-800 text-white rounded-2xl px-5 py-4 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-zinc-700 text-sm",
+              placeholder: "Mínimo #{@minimum_password_length} caracteres" %>
+        </div>
+
+        <div>
+          <%= f.label :password_confirmation, "Confirmar Contraseña", class: "block text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-2 ml-2" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+              class: "w-full bg-zinc-950 border border-zinc-800 text-white rounded-2xl px-5 py-4 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-zinc-700 text-sm",
+              placeholder: "Repite tu contraseña" %>
+        </div>
+
+        <div class="pt-2">
+          <%= f.submit "Registrarme", class: "w-full cursor-pointer bg-white hover:bg-zinc-200 text-black font-extrabold text-sm uppercase tracking-wide py-4 rounded-2xl transition shadow-lg hover:-translate-y-1" %>
+        </div>
+      <% end %>
+
+      <div class="mt-8 pt-6 border-t border-zinc-800 text-center">
+        <p class="text-zinc-500 text-xs">
+          ¿Ya tienes cuenta? 
+          <%= link_to "Inicia Sesión aquí", new_session_path(resource_name), class: "text-lime-400 font-bold hover:underline ml-1" %>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

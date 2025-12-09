@@ -1,0 +1,86 @@
+<div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+  <div>
+    <h1 class="text-3xl font-bold text-white mb-2">Comunidad</h1>
+    <p class="text-zinc-500 text-sm">Explora lo que otros están compartiendo hoy.</p>
+  </div>
+  
+  <div class="flex gap-2">
+    <button class="bg-lime-400 text-black px-5 py-2.5 rounded-full text-xs font-bold shadow-[0_0_15px_rgba(163,230,53,0.4)] transition hover:scale-105">Recientes</button>
+    <button class="bg-zinc-900 text-zinc-400 border border-zinc-800 px-5 py-2.5 rounded-full text-xs font-bold hover:bg-zinc-800 transition hover:text-white">Populares</button>
+  </div>
+</div>
+
+<div class="mb-8">
+  <%= form_with(url: articles_path, method: :get, local: true, class: "relative group") do |form| %>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 absolute left-4 top-3.5 text-zinc-500 group-focus-within:text-lime-400 transition">
+      <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+    </svg>
+    <%= form.text_field :query, 
+        value: params[:query], 
+        placeholder: "Buscar artículos...", 
+        class: "w-full bg-zinc-900 border border-zinc-800 text-white rounded-2xl pl-12 pr-4 py-3 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-zinc-600" %>
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <% @articles.each do |article| %>
+    
+    <div class="group relative bg-zinc-900 border border-zinc-800 rounded-[2rem] p-5 hover:border-zinc-700 transition duration-300 flex flex-col h-full hover:-translate-y-1">
+      
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white text-xs font-bold border border-zinc-700 shadow-inner">
+          <%= article.user.email[0].upcase %>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-sm flex items-center gap-1">
+            <%= article.user.email.split('@')[0].capitalize %>
+            <svg class="w-3 h-3 text-lime-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 000-5.304 3 3 0 00-3.75-3.751 3 3 0 00-5.305 0 3 3 0 00-3.751 3.75 3 3 0 000 5.305 3 3 0 003.75 3.751 3 3 0 005.305 0 3 3 0 003.751-3.751zM8.829 7.251a.75.75 0 00-1.141 1.049l1.414 1.543a.75.75 0 001.121.018l2.978-3.327a.75.75 0 00-1.132-.972l-2.427 2.712-1.813-1.023z" clip-rule="evenodd" /></svg>
+          </h3>
+          <p class="text-zinc-500 text-[10px] uppercase tracking-wider font-bold">
+            <%= time_ago_in_words(article.created_at) %> ago
+          </p>
+        </div>
+      </div>
+
+      <div class="flex-1">
+        <p class="text-zinc-300 text-sm leading-relaxed mb-4">
+          <span class="font-bold text-white block mb-2 text-lg group-hover:text-lime-400 transition line-clamp-2">
+            <%= link_to article.title, article, class: "before:absolute before:inset-0" %> 
+            </span>
+          <%= truncate(article.content, length: 100) %>
+        </p>
+
+        <% if article.image.attached? %>
+          <div class="mb-4 rounded-2xl overflow-hidden border border-zinc-800/50 aspect-video relative shadow-lg">
+            <%= image_tag article.image, class: "absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="flex items-center justify-between mt-4 pt-4 border-t border-zinc-800/50 relative z-10">
+        <div class="flex gap-2">
+          <% if article.tags.any? %>
+            <% article.tags.first(2).each do |tag| %>
+              <span class="px-2 py-1 bg-zinc-950 text-zinc-400 text-[10px] font-bold rounded-lg border border-zinc-800">
+                #<%= tag.name %>
+              </span>
+            <% end %>
+          <% else %>
+             <span class="px-2 py-1 bg-zinc-950 text-zinc-600 text-[10px] font-bold rounded-lg border border-zinc-800">Post</span>
+          <% end %>
+        </div>
+
+        <%= link_to article, class: "bg-lime-400 hover:bg-lime-500 text-black p-2 rounded-full transition shadow-[0_0_10px_rgba(163,230,53,0.3)] hover:shadow-[0_0_15px_rgba(163,230,53,0.6)] group-hover:scale-110" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
+          </svg>
+        <% end %>
+      </div>
+
+    </div>
+    <% end %>
+</div>
+
+<div class="mt-12 flex justify-center pb-8">
+  <%= paginate @articles, theme: 'tailwind' rescue nil %>
+</div>

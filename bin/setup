@@ -1,0 +1,39 @@
+#!/usr/bin/env ruby
+require "fileutils"
+
+# Ruta a la raíz de la aplicación
+APP_ROOT = File.expand_path("..", __dir__)
+
+def system!(*args)
+  system(*args) || abort("\n== El comando #{args} falló ==")
+end
+
+FileUtils.chdir APP_ROOT do
+  puts "== Instalando dependencias (Gemas) =="
+  system! "gem install bundler --conservative"
+  system("bundle check") || system!("bundle install")
+
+  puts "\n== Configurando archivos faltantes =="
+  # Copia el database.yml si no existe
+  unless File.exist?("config/database.yml")
+    FileUtils.cp "config/database.yml.example", "config/database.yml"
+    puts "✅ Creado config/database.yml (Recuerda poner tu contraseña real si falla)"
+  end
+
+  # Aviso sobre la master.key (No se puede crear sola por seguridad)
+  unless File.exist?("config/master.key")
+    puts "⚠️  ADVERTENCIA: Falta config/master.key"
+    puts "   Si tienes el archivo original, pégalo en /config."
+    puts "   Si no, ignora esto, Rails creará una nueva al editar credenciales."
+  end
+
+  puts "\n== Preparando Base de Datos =="
+  # db:prepare es inteligente: crea la DB si no existe, corre migraciones y seeds
+  system! "bin/rails db:prepare"
+
+  puts "\n== Limpiando archivos basura =="
+  system! "bin/rails log:clear tmp:clear"
+
+  puts "\n== ¡Todo listo! =="
+  puts "Para iniciar, ejecuta: foreman start -f Procfile.dev (o ruby bin/dev)"
+end

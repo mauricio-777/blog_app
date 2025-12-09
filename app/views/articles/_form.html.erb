@@ -1,0 +1,63 @@
+<div class="max-w-2xl mx-auto bg-zinc-900 border border-zinc-800 p-8 rounded-[2rem] shadow-2xl">
+  
+  <%= form_with(model: article, class: "space-y-6") do |form| %>
+    
+    <% if article.errors.any? %>
+      <div class="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-2xl text-sm mb-6">
+        <h2 class="font-bold mb-2 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+          <%= pluralize(article.errors.count, "error") %> impidieron guardar:
+        </h2>
+        <ul class="list-disc list-inside ml-2">
+          <% article.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :title, "Título del Artículo", class: "block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2 ml-1" %>
+      <%= form.text_field :title, 
+          class: "w-full bg-zinc-950 border border-zinc-800 text-white rounded-2xl px-5 py-4 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-zinc-700",
+          placeholder: "Escribe un título llamativo..." %>
+    </div>
+
+    <div>
+      <%= form.label :content, "Contenido", class: "block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2 ml-1" %>
+      <%= form.text_area :content, rows: 8, 
+          class: "w-full bg-zinc-950 border border-zinc-800 text-white rounded-2xl px-5 py-4 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-zinc-700",
+          placeholder: "¿Qué quieres compartir hoy?" %>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <%= form.label :image, "Imagen de Portada", class: "block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2 ml-1" %>
+        <%= form.file_field :image, 
+            class: "block w-full text-sm text-zinc-400 file:mr-4 file:py-3 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-zinc-800 file:text-lime-400 hover:file:bg-zinc-700 cursor-pointer" %>
+      </div>
+
+      <div>
+        <%= form.label :tag_list, "Etiquetas (separadas por comas)", class: "block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2 ml-1" %>
+        <%= form.text_field :tag_list, 
+            class: "w-full bg-zinc-950 border border-zinc-800 text-white rounded-2xl px-5 py-3 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-zinc-700 text-sm",
+            placeholder: "Ej: Ruby, Tutorial, Web" %>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 bg-zinc-950 p-4 rounded-2xl border border-zinc-800/50">
+      <%= form.check_box :published, 
+          class: "w-6 h-6 rounded-lg bg-zinc-800 border-zinc-700 text-lime-400 focus:ring-lime-400 focus:ring-offset-zinc-900 cursor-pointer" %>
+      <%= form.label :published, class: "cursor-pointer" do %>
+        <span class="block text-white font-bold text-sm">Publicar inmediatamente</span>
+        <span class="block text-zinc-500 text-xs">Si no lo marcas, se guardará como borrador.</span>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.submit "Guardar Artículo", 
+          class: "w-full cursor-pointer bg-lime-400 hover:bg-lime-500 text-black font-extrabold text-sm uppercase tracking-wide py-4 rounded-2xl transition shadow-[0_0_20px_rgba(163,230,53,0.2)] hover:shadow-[0_0_30px_rgba(163,230,53,0.4)] hover:-translate-y-1" %>
+    </div>
+
+  <% end %>
+</div>

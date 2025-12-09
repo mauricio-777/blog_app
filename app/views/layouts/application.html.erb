@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BlogApp - Sistema de Blog con Autenticación</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+      nav { background: #333; padding: 1rem; color: white; }
+      nav a { color: white; margin-right: 1rem; text-decoration: none; }
+      nav a:hover { text-decoration: underline; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+      .notice { color: green; padding: 0.5rem; background: #f0fff0; }
+      .alert { color: red; padding: 0.5rem; background: #fff0f0; }
+      .article { border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; }
+      .article-actions a { margin-right: 0.5rem; }
+    </style>
+  </head>
+
+  <body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-lime-400 selection:text-black">
+  
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-zinc-950/80 border-b border-zinc-800/50">
+    <div class="container mx-auto px-4 h-16 flex justify-between items-center">
+      
+      <%= link_to root_path, class: "flex items-center gap-2 group" do %>
+        <div class="w-8 h-8 bg-lime-400 rounded-xl flex items-center justify-center text-black font-bold rotate-3 group-hover:rotate-12 transition duration-300">
+          B
+        </div>
+        <span class="font-bold text-lg tracking-wide">BlogApp</span>
+      <% end %>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <%= link_to "Feed", articles_path, class: "hover:text-white transition" %>
+        <% if user_signed_in? %>
+          <%= link_to "Dashboard", dashboard_path, class: "hover:text-white transition" %>
+        <% end %>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <% if user_signed_in? %>
+           <%= link_to new_article_path, class: "hidden md:flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2 rounded-full text-xs font-bold transition border border-zinc-700" do %>
+             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-lime-400">
+               <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+             </svg>
+             Crear
+           <% end %>
+           
+           <%= link_to "Salir", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-zinc-500 hover:text-red-400 text-xs font-medium" %>
+        <% else %>
+           <%= link_to "Entrar", new_user_session_path, class: "text-white text-sm font-semibold hover:text-lime-400 transition" %>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mx-auto px-4 py-8">
+    
+    <% if notice %>
+      <div class="mb-6 bg-lime-400/10 border border-lime-400/20 text-lime-400 px-4 py-3 rounded-2xl text-sm flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+        <%= notice %>
+      </div>
+    <% end %>
+    
+    <%= yield %>
+  </main>
+</body>
+</html>
